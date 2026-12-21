@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Neovim Cheat Sheet</title><style>
+:root { --bg:#1a1b26; --card:#24283b; --text:#c0caf5; --muted:#7982a9;
+        --accent:#7aa2f7; --key:#414868; --keytext:#e0af68; --line:#2f3549; }
+* { box-sizing:border-box; }
+body { margin:0; padding:28px 32px; background:var(--bg); color:var(--text);
+       font:14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+h1 { margin:0 0 4px; font-size:26px; color:var(--accent); }
+.intro { color:var(--muted); margin:0 0 22px; }
+.grid { columns:340px; column-gap:20px; }
+section { break-inside:avoid; background:var(--card); border-radius:10px;
+          padding:14px 16px 10px; margin:0 0 20px; }
+h2 { margin:0 0 8px; font-size:15px; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+table { width:100%; border-collapse:collapse; }
+th { display:none; }
+td { padding:5px 0; border-top:1px solid var(--line); vertical-align:top; }
+tr:first-child td { border-top:none; }
+td:first-child { width:46%; padding-right:10px; }
+kbd { display:inline-block; background:var(--key); color:var(--keytext); border-radius:5px;
+      padding:1px 6px; margin:1px 0; font:12.5px/1.5 "SF Mono", Menlo, monospace; white-space:nowrap; }
+section p { margin:8px 0 4px; color:var(--muted); font-size:13px; }
+strong { color:var(--text); }
+</style></head><body>
+<h1>Neovim Cheat Sheet</h1>
+<p class='intro'><kbd>&lt;leader&gt;</kbd> = <strong>Space</strong>  ·  <kbd>&lt;C-x&gt;</kbd> = <strong>Ctrl+x</strong>  ·  Commands starting with <kbd>:</kbd> are typed in Normal mode, then Enter.  ·  Press <kbd>&lt;leader&gt;</kbd> and wait for a popup of every leader keymap.</p>
+<div class='grid'>
+<section><h2>Modes</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>Esc</kbd> or <kbd>jk</kbd></td><td>Back to Normal mode</td></tr>
+<tr><td><kbd>i</kbd> / <kbd>a</kbd></td><td>Insert before / after cursor</td></tr>
+<tr><td><kbd>I</kbd> / <kbd>A</kbd></td><td>Insert at start / end of line</td></tr>
+<tr><td><kbd>o</kbd> / <kbd>O</kbd></td><td>New line below / above and insert</td></tr>
+<tr><td><kbd>v</kbd> / <kbd>V</kbd> / <kbd>&lt;C-v&gt;</kbd></td><td>Visual select: characters / lines / block</td></tr>
+</table>
+</section>
+<section><h2>Save &amp; Quit</h2>
+<table>
+<th>Command</th><th>Action</th>
+<tr><td><kbd>:w</kbd></td><td>Save</td></tr>
+<tr><td><kbd>:q</kbd></td><td>Quit (refuses if unsaved changes)</td></tr>
+<tr><td><kbd>:wq</kbd></td><td>Save and quit</td></tr>
+<tr><td><kbd>:q!</kbd></td><td>Quit, discard changes</td></tr>
+<tr><td><kbd>:wa</kbd></td><td>Save all open files</td></tr>
+<tr><td><kbd>:wqa</kbd></td><td>Save all and quit Neovim</td></tr>
+<tr><td><kbd>:qa!</kbd></td><td>Quit everything, discard all changes</td></tr>
+</table>
+<p><strong>E37 / E162 "No write since last change"</strong> → you have unsaved changes. Use <kbd>:wa</kbd> to save them, or <kbd>:qa!</kbd> to throw them away.</p>
+</section>
+<section><h2>Moving Around</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>h j k l</kbd></td><td>Left / down / up / right</td></tr>
+<tr><td><kbd>5j</kbd> / <kbd>3k</kbd></td><td>Move 5 down / 3 up (use the relative numbers)</td></tr>
+<tr><td><kbd>w</kbd> / <kbd>b</kbd> / <kbd>e</kbd></td><td>Next word / previous word / end of word</td></tr>
+<tr><td><kbd>0</kbd> / <kbd>^</kbd> / <kbd>$</kbd></td><td>Start of line / first character / end of line</td></tr>
+<tr><td><kbd>gg</kbd> / <kbd>G</kbd></td><td>Top / bottom of file</td></tr>
+<tr><td><kbd>:42</kbd></td><td>Go to line 42</td></tr>
+<tr><td><kbd>&lt;C-d&gt;</kbd> / <kbd>&lt;C-u&gt;</kbd></td><td>Half page down / up</td></tr>
+<tr><td><kbd>%</kbd></td><td>Jump to matching bracket</td></tr>
+<tr><td><kbd>&lt;C-o&gt;</kbd> / <kbd>&lt;C-i&gt;</kbd></td><td>Jump back / forward (after gd, searches, etc.)</td></tr>
+</table>
+</section>
+<section><h2>Editing</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>x</kbd></td><td>Delete character</td></tr>
+<tr><td><kbd>dd</kbd> / <kbd>yy</kbd> / <kbd>cc</kbd></td><td>Delete / copy (yank) / change the whole line</td></tr>
+<tr><td><kbd>dw</kbd> / <kbd>cw</kbd></td><td>Delete / change a word</td></tr>
+<tr><td><kbd>ciw</kbd></td><td>Change the word under the cursor</td></tr>
+<tr><td><kbd>ci"</kbd> / <kbd>ci(</kbd></td><td>Change inside quotes / brackets</td></tr>
+<tr><td><kbd>p</kbd> / <kbd>P</kbd></td><td>Paste after / before (uses Mac clipboard)</td></tr>
+<tr><td><kbd>u</kbd> / <kbd>&lt;C-r&gt;</kbd></td><td>Undo / redo</td></tr>
+<tr><td><kbd>.</kbd></td><td>Repeat last change</td></tr>
+<tr><td><kbd>&gt;&gt;</kbd> / <kbd>&lt;&lt;</kbd></td><td>Indent / unindent line (<kbd>&gt;</kbd> / <kbd>&lt;</kbd> in Visual mode)</td></tr>
+<tr><td><kbd>gg=G</kbd></td><td>Re-indent the whole file</td></tr>
+</table>
+</section>
+<section><h2>Deleting More Than a Word</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>v</kbd> → move → <kbd>d</kbd></td><td>Delete from here to there (see it first)</td></tr>
+<tr><td><kbd>V</kbd> → move → <kbd>d</kbd></td><td>Same, whole lines</td></tr>
+<tr><td><kbd>D</kbd></td><td>Delete to end of line</td></tr>
+<tr><td><kbd>d0</kbd></td><td>Delete to start of line</td></tr>
+<tr><td><kbd>dt,</kbd></td><td>Delete up <strong>t</strong>o the next <kbd>,</kbd> (any character)</td></tr>
+<tr><td><kbd>df,</kbd></td><td>Same, including the <kbd>,</kbd></td></tr>
+<tr><td><kbd>d/foo</kbd> + Enter</td><td>Delete up to the next "foo"</td></tr>
+<tr><td><kbd>d3w</kbd> / <kbd>d2b</kbd></td><td>Delete 3 words forward / 2 back</td></tr>
+<tr><td><kbd>.</kbd></td><td>Repeat last edit (<kbd>dw</kbd> then <kbd>...</kbd>)</td></tr>
+<tr><td><kbd>c</kbd> instead of <kbd>d</kbd></td><td>Same, then start typing (e.g. <kbd>ct)</kbd>)</td></tr>
+<tr><td><kbd>&lt;C-w&gt;</kbd> / <kbd>&lt;C-u&gt;</kbd></td><td>Insert mode: delete word / to line start</td></tr>
+</table>
+</section>
+<section><h2>Search</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>/text</kbd></td><td>Search forward (<kbd>?text</kbd> backward)</td></tr>
+<tr><td><kbd>n</kbd> / <kbd>N</kbd></td><td>Next / previous match</td></tr>
+<tr><td><kbd>*</kbd></td><td>Search for word under cursor</td></tr>
+<tr><td><kbd>:%s/old/new/g</kbd></td><td>Replace all in file (add <kbd>c</kbd> to confirm each)</td></tr>
+</table>
+</section>
+<section><h2>Files &amp; Buffers</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>&lt;leader&gt;e</kbd></td><td>Toggle Neo-tree file tree</td></tr>
+<tr><td><kbd>&lt;leader&gt;cd</kbd></td><td>Open built-in file browser (netrw)</td></tr>
+<tr><td><kbd>:e path</kbd></td><td>Open a file</td></tr>
+<tr><td><kbd>:bn</kbd> / <kbd>:bp</kbd></td><td>Next / previous open file</td></tr>
+<tr><td><kbd>:bd</kbd></td><td>Close current file (buffer)</td></tr>
+</table>
+</section>
+<section><h2>Telescope</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>&lt;leader&gt;ff</kbd></td><td>Find files</td></tr>
+<tr><td><kbd>&lt;leader&gt;fg</kbd></td><td>Live grep (search text in project)</td></tr>
+<tr><td><kbd>&lt;leader&gt;fb</kbd></td><td>Open buffers</td></tr>
+<tr><td><kbd>&lt;leader&gt;fh</kbd></td><td>Help tags</td></tr>
+<tr><td><kbd>&lt;C-n&gt;</kbd> / <kbd>&lt;C-p&gt;</kbd></td><td>Next / previous result</td></tr>
+<tr><td><kbd>&lt;C-x&gt;</kbd> / <kbd>&lt;C-v&gt;</kbd></td><td>Open in horizontal / vertical split</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close</td></tr>
+</table>
+<p>Search syntax: <kbd>'exact</kbd>  <kbd>^start</kbd>  <kbd>end$</kbd>  <kbd>!exclude</kbd>  <kbd>a | b</kbd></p>
+</section>
+<section><h2>Neo-tree (inside the tree)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>Enter</kbd></td><td>Open file / expand folder</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>Go up to parent folder</td></tr>
+<tr><td><kbd>.</kbd></td><td>Make folder the root</td></tr>
+<tr><td><kbd>a</kbd></td><td>Add file (end with <kbd>/</kbd> for folder)</td></tr>
+<tr><td><kbd>d</kbd> / <kbd>r</kbd> / <kbd>m</kbd></td><td>Delete / rename / move</td></tr>
+<tr><td><kbd>H</kbd></td><td>Toggle hidden files</td></tr>
+<tr><td><kbd>?</kbd></td><td>Show all keys</td></tr>
+</table>
+</section>
+<section><h2>Windows (Splits)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>:vsplit</kbd> / <kbd>:split</kbd></td><td>Split right / below</td></tr>
+<tr><td><kbd>&lt;C-w&gt;h/j/k/l</kbd></td><td>Move to left / down / up / right window</td></tr>
+<tr><td><kbd>&lt;C-w&gt;q</kbd></td><td>Close window</td></tr>
+<tr><td><kbd>&lt;C-w&gt;=</kbd></td><td>Make windows equal size</td></tr>
+</table>
+</section>
+<section><h2>LSP (code intelligence)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>K</kbd></td><td>Hover docs</td></tr>
+<tr><td><kbd>gd</kbd> / <kbd>gD</kbd></td><td>Go to definition / declaration</td></tr>
+<tr><td><kbd>grr</kbd></td><td>Find references</td></tr>
+<tr><td><kbd>gri</kbd></td><td>Go to implementation</td></tr>
+<tr><td><kbd>grn</kbd></td><td>Rename symbol</td></tr>
+<tr><td><kbd>gra</kbd></td><td>Code actions (quick fixes)</td></tr>
+<tr><td><kbd>gO</kbd></td><td>List symbols in file</td></tr>
+<tr><td><kbd>&lt;C-s&gt;</kbd></td><td>Signature help (Insert mode)</td></tr>
+<tr><td><kbd>&lt;leader&gt;lf</kbd></td><td>Format file</td></tr>
+</table>
+</section>
+<section><h2>Completion (Insert mode)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>&lt;C-n&gt;</kbd> / <kbd>&lt;C-p&gt;</kbd></td><td>Next / previous suggestion (or <kbd>Up</kbd> / <kbd>Down</kbd>)</td></tr>
+<tr><td><kbd>&lt;C-y&gt;</kbd></td><td>Accept suggestion</td></tr>
+<tr><td><kbd>&lt;C-e&gt;</kbd></td><td>Close the menu</td></tr>
+<tr><td><kbd>&lt;C-space&gt;</kbd></td><td>Open the menu / show docs</td></tr>
+<tr><td><kbd>&lt;C-b&gt;</kbd> / <kbd>&lt;C-f&gt;</kbd></td><td>Scroll the docs popup</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>&lt;S-Tab&gt;</kbd></td><td>Jump to next / previous snippet field</td></tr>
+<tr><td><kbd>&lt;C-k&gt;</kbd></td><td>Toggle function signature help</td></tr>
+</table>
+<p>Brackets and quotes close automatically: type <kbd>(</kbd> and you get <kbd>()</kbd>.</p>
+</section>
+<section><h2>Git (in a git repo)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>]h</kbd> / <kbd>[h</kbd></td><td>Next / previous changed block (hunk)</td></tr>
+<tr><td><kbd>&lt;leader&gt;hp</kbd></td><td>Preview the change</td></tr>
+<tr><td><kbd>&lt;leader&gt;hs</kbd></td><td>Stage the change</td></tr>
+<tr><td><kbd>&lt;leader&gt;hr</kbd></td><td>Undo the change (reset to last commit)</td></tr>
+<tr><td><kbd>&lt;leader&gt;hb</kbd></td><td>Who last changed this line (blame)</td></tr>
+</table>
+<p>Margin marks: <strong>green</strong> = added, <strong>blue</strong> = changed, <strong>red</strong> = deleted.</p>
+</section>
+<section><h2>Diagnostics (errors &amp; warnings)</h2>
+<table>
+<th>Key</th><th>Action</th>
+<tr><td><kbd>]d</kbd> / <kbd>[d</kbd></td><td>Next / previous diagnostic</td></tr>
+<tr><td><kbd>&lt;C-w&gt;d</kbd></td><td>Show full message in a popup</td></tr>
+</table>
+</section>
+<section><h2>Handy Commands</h2>
+<table>
+<th>Command</th><th>Action</th>
+<tr><td><kbd>:Lazy</kbd></td><td>Plugin manager (install / update plugins)</td></tr>
+<tr><td><kbd>:Mason</kbd></td><td>Language server installer</td></tr>
+<tr><td><kbd>:checkhealth</kbd></td><td>Diagnose problems (<kbd>:checkhealth vim.lsp</kbd>)</td></tr>
+<tr><td><kbd>:InspectTree</kbd></td><td>Show Treesitter syntax tree</td></tr>
+<tr><td><kbd>:noh</kbd></td><td>Clear search highlight</td></tr>
+<tr><td><kbd>:help topic</kbd></td><td>Built-in help</td></tr>
+</table>
+</section>
+</div></body></html>
