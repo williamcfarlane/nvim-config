@@ -15,8 +15,7 @@ return {
     })
 
     require('mason-lspconfig').setup({
-      -- csharp-ls 0.29+ fails to install as a dotnet tool on this machine's .NET 10 SDK.
-      ensure_installed = { 'lua_ls', 'csharp_ls@0.28.0' },
+      ensure_installed = { 'lua_ls', 'roslyn_ls' },
     })
 
     -- Apple's clangd (Xcode Command Line Tools) already knows where the macOS SDK headers are.
